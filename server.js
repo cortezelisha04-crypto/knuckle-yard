@@ -3,6 +3,10 @@
 // if they leave) simulates the NPC fighters and any object nobody is holding; whoever holds or last threw
 // an object simulates it. Everyone else shows what the owner sends, so all players see the same world.
 import http from "http";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 import express from "express";
 import { Server, Room, matchMaker } from "colyseus";
 import { WebSocketTransport } from "@colyseus/ws-transport";
@@ -65,7 +69,17 @@ class KnuckleRoom extends Room {
 
 const app = express();
 app.use((req, res, next) => { res.setHeader("Access-Control-Allow-Origin", "*"); res.setHeader("Access-Control-Allow-Headers", "*"); next(); });
-app.get("/", (req, res) => res.send("Knuckle Yard server is running."));
+// Digital Asset Links: proves the Quest app (com.knuckleyard.game) belongs to this site,
+// so the app opens full-screen in VR with no browser bar.
+app.get("/.well-known/assetlinks.json", (req, res) => res.sendFile(path.join(__dirname, "assetlinks.json")));
+app.get("/status", (req, res) => res.send("Knuckle Yard server is running."));
+// the game itself (the public folder). Falls back to the old status text if the folder isn't uploaded.
+const pub = path.join(__dirname, "public");
+if (fs.existsSync(path.join(pub, "index.html"))) {
+  app.use(express.static(pub, { maxAge: "1h", setHeaders(res, f) { if (/index\.html$|config\.js$|manifest\.webmanifest$|sw\.js$/.test(f)) res.setHeader("Cache-Control", "no-cache"); } }));
+} else {
+  app.get("/", (req, res) => res.send("Knuckle Yard server is running."));
+}
 // public room list for the in-game lobby
 app.get("/rooms", async (req, res) => {
   const rooms = await matchMaker.query({ name: "ky" });
