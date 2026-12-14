@@ -1,0 +1,14 @@
+{
+  "name": "knuckle-yard-server",
+  "version": "1.0.0",
+  "description": "Knuckle Yard online multiplayer server (Colyseus)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "colyseus": "0.16.5",
+    "@colyseus/ws-transport": "0.16.5",
+    "express": "^4.21.2"
+  }
+}
