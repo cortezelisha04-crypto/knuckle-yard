@@ -1,8 +1,26 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.knuckleyard.game",
-    "sha256_cert_fingerprints": ["70:FA:44:32:BC:14:EA:E5:76:A6:F1:66:B5:06:A6:4B:43:98:D2:2B:A8:42:15:CD:FD:6E:AA:2E:87:4B:6D:26"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.knuckleyard.vr",
+      "sha256_cert_fingerprints": [
+        "70:FA:44:32:BC:14:EA:E5:76:A6:F1:66:B5:06:A6:4B:43:98:D2:2B:A8:42:15:CD:FD:6E:AA:2E:87:4B:6D:26"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.knuckleyard.game",
+      "sha256_cert_fingerprints": [
+        "70:FA:44:32:BC:14:EA:E5:76:A6:F1:66:B5:06:A6:4B:43:98:D2:2B:A8:42:15:CD:FD:6E:AA:2E:87:4B:6D:26"
+      ]
+    }
   }
-}]
+]
